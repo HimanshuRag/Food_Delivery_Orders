@@ -1,35 +1,35 @@
 -- Q2: Find the daily new customer count from the launch date (everyday how many new customers are we acquiring?).
 
-# Approach 1
+-- A customer is new on the date of their first order. Taking MIN(DATE(placed_at)) per customer
+-- counts each customer once, even if they placed several orders on their first day.
 
-WITH CTE AS (
-    SELECT 
-        customer_code, 
-        placed_at, 
-        DENSE_RANK() OVER (PARTITION BY customer_code ORDER BY DATE(placed_at) ASC) AS dr
-    FROM Orders
+-- Approach 1
+
+WITH first_order AS (
+    SELECT
+        customer_code,
+        MIN(DATE(placed_at)) AS first_order_date
+    FROM orders
+    GROUP BY customer_code
 )
-SELECT 
-    DATE(placed_at) AS date_of_order, 
+SELECT
+    first_order_date AS date_of_order,
     COUNT(customer_code) AS new_customer_count
-FROM CTE 
-WHERE dr = 1
-GROUP BY DATE(placed_at)
-Order By date_of_order;
+FROM first_order
+GROUP BY first_order_date
+ORDER BY date_of_order;
 
-# Approach 2
+-- Approach 2
 
-WITH CTE AS (
-    SELECT 
-        customer_code, 
-        placed_at, 
-        DENSE_RANK() OVER (PARTITION BY customer_code ORDER BY DATE(placed_at) ASC) AS dr
-    FROM Orders
-)  
-SELECT DISTINCT 
-    DATE(placed_at) AS date_of_order,  
-    COUNT(customer_code) OVER (PARTITION BY DATE(placed_at)) AS new_customer_count  
-FROM (  
-    SELECT * FROM CTE WHERE dr = 1  
-) t;
-
+WITH first_order AS (
+    SELECT
+        customer_code,
+        MIN(DATE(placed_at)) AS first_order_date
+    FROM orders
+    GROUP BY customer_code
+)
+SELECT DISTINCT
+    first_order_date AS date_of_order,
+    COUNT(customer_code) OVER (PARTITION BY first_order_date) AS new_customer_count
+FROM first_order
+ORDER BY date_of_order;

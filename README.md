@@ -1,13 +1,25 @@
 # Food_Delivery_Orders
 This repo contains SQL queries generated to perform ad-hoc analysis of food delivery orders. These are all advance level questions.
 
-Got it. Here's a clean and professional write-up of how your SQL queries are useful in the context of data analytics:
+## Business Questions
+
+| # | Business question | SQL file |
+| --- | --- | --- |
+| Q1 | Top outlets by cuisine type (without using the LIMIT and TOP functions) | [top_restaurants_by_cuisine.sql](food_delivery_orders/Business_Problem_Queries/top_restaurants_by_cuisine.sql) |
+| Q2 | Daily new customer count from the launch date | [daily_no_of_new_customers.sql](food_delivery_orders/Business_Problem_Queries/daily_no_of_new_customers.sql) |
+| Q3 | Count of users acquired in Jan 2025 who placed only one order in Jan and no order after that | [customer_only_one_jan_order.sql](food_delivery_orders/Business_Problem_Queries/customer_only_one_jan_order.sql) |
+| Q4 | Customers with no order in the last 7 days who were acquired one month ago with their first order on promo | [customer_order_inlast_7days.sql](food_delivery_orders/Business_Problem_Queries/customer_order_inlast_7days.sql) |
+| Q5 | Customers reaching every third order, for a growth-team trigger | [target_customer_with_3rd_order.sql](food_delivery_orders/Business_Problem_Queries/target_customer_with_3rd_order.sql) |
+| Q6 | Customers who placed more than one order and used a promo on all of them | [promo_order_customers.sql](food_delivery_orders/Business_Problem_Queries/promo_order_customers.sql) |
+| Q7 | Percentage of customers organically acquired in Jan 2025 (first order without a promo) | [organic_customers_jan.sql](food_delivery_orders/Business_Problem_Queries/organic_customers_jan.sql) |
+
+The table schema and sample data are in [create_order_table.sql](food_delivery_orders/Business_Problem_Queries/create_order_table.sql).
 
 ---
 
 ### How These SQL Queries Support Data Analytics
 
-These SQL queries provides a solid analytical foundation for understanding customer behavior, optimizing marketing strategies, and improving retention efforts. 
+These SQL queries provide a solid analytical foundation for understanding customer behavior, optimizing marketing strategies, and improving retention efforts. 
 Here's how each type of query contributes:
 
 #### 1. Customer Retention and Churn Monitoring  
